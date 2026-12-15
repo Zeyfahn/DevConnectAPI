@@ -1,0 +1,5 @@
+# Copy to src/main/resources/application-local.properties (which is gitignored)
+# and fill in your local PostgreSQL credentials.
+spring.datasource.url=jdbc:postgresql://localhost:5432/devconnectB
+spring.datasource.username=devconnect_b
+spring.datasource.password=your_local_password_here

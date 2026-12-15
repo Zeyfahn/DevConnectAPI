@@ -1,0 +1,275 @@
+{
+  "info": {
+    "_postman_id": "a9b1c2d3-e4f5-4678-90ab-devconnect-lab01",
+    "name": "DevConnect Lab 01 - Group B API",
+    "description": "Postman collection covering Skill, Developer, and Project endpoints for DevConnect Lab 01 (Group B).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "API Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skills",
+      "item": [
+        {
+          "name": "Create Skill (Java)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Java\",\n  \"category\": \"Backend\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/skills"
+          }
+        },
+        {
+          "name": "Create Skill (Spring Boot)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Spring Boot\",\n  \"category\": \"Backend\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/skills"
+          }
+        },
+        {
+          "name": "List All Skills",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/skills"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Riya Sharma\",\n  \"email\": \"riya@devconnect.io\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"bio\": \"Full-stack developer passionate about open source\",\n  \"city\": \"Bengaluru\",\n  \"yearsOfExperience\": 3.5,\n  \"gitHubUrl\": \"https://github.com/riya\",\n  \"linkedInUrl\": \"https://linkedin.com/in/riya\",\n  \"skillIds\": [1, 2]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Create Developer - Duplicate Conflict (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Riya Duplicate\",\n  \"email\": \"riya@devconnect.io\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"bio\": \"Duplicate test\",\n  \"yearsOfExperience\": 2.0\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Get Developer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Get Developer - Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/999"
+          }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Riya Sharma Updated\",\n  \"email\": \"riya.updated@devconnect.io\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"bio\": \"Senior backend developer\",\n  \"city\": \"Hyderabad\",\n  \"yearsOfExperience\": 4.0,\n  \"gitHubUrl\": \"https://github.com/riya-updated\",\n  \"linkedInUrl\": \"https://linkedin.com/in/riya-updated\",\n  \"skillIds\": [1]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio via PATCH only\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Search Developers by Skill (Matching)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=Java"
+          }
+        },
+        {
+          "name": "Search Developers by Skill (Non-matching)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=COBOL"
+          }
+        },
+        {
+          "name": "Get Projects by Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/1/projects"
+          }
+        },
+        {
+          "name": "Delete Developer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Collaboration Hub\",\n  \"description\": \"Open source matching platform for developers\",\n  \"status\": \"OPEN\",\n  \"ownerId\": 1,\n  \"memberIds\": []\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Create Project - Duplicate Title Conflict (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Collaboration Hub\",\n  \"description\": \"Duplicate title for same owner\",\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Get Project - Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/999"
+          }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Collaboration Hub v2\",\n  \"description\": \"Updated full project description\",\n  \"status\": \"IN_PROGRESS\",\n  \"ownerId\": 1,\n  \"memberIds\": []\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Search Projects by Skill (Matching)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=Java"
+          }
+        },
+        {
+          "name": "Search Projects by Skill (Non-matching)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=COBOL"
+          }
+        },
+        {
+          "name": "Get Projects by Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developer/1"
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        }
+      ]
+    }
+  ]
+}
